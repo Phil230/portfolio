@@ -56,7 +56,7 @@ const PROJECTS = [
     title: "Okada Ride-Hailing App", category: "Mobile UI/UX",
     description: "A mobile ride-hailing app designed end to end: sign-up, requesting a ride, choosing a driver, riding, paying and rating. 18 screens.",
     tools: ["Figma"],                       // add the tools you used, e.g. "Figma"
-    image: "images/okada/cover.webp", link: "",   // add a Figma / Behance link when you have one
+    image: "images/okada/cover.webp", link: "https://www.figma.com/proto/3FARAyL8F3XNc8L5rGKjhE?node-id=1033-472", linkLabel: "View prototype",   // add a Figma / Behance link when you have one
     gallery: [
       ["images/okada/n01.webp", "Splash"],
       ["images/okada/n02.webp", "Sign in with phone"],

@@ -33,6 +33,7 @@ const figs = (g, wide, href) => g.map(([src,cap],i) => {
   return `<figure>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${img}</a>` : img}<figcaption class="mono">${String(i+1).padStart(2,"0")} ${esc(cap)}${href ? " · open live site ↗" : ""}</figcaption></figure>`;
 }).join("");
 if (first && first.gallery) $("#gallery").innerHTML = figs(first.gallery, !!first.galleryLayout);
+if (first && first.link) $("#gallery").insertAdjacentHTML("afterend", `<div class="ctas">${link(first.link, esc(first.linkLabel || "View project") + " ↗", "btn solid")}</div>`);
 $("#csTitle").textContent = first ? first.title : "";
 
 /* project cards */
@@ -40,7 +41,7 @@ let filter = "all";
 const card = p => {
   const pic = p.image ? `<img src="${esc(p.image)}" alt="${p.link ? "" : esc(p.title) + " preview"}" loading="lazy">` : `<span>Add preview image</span>`;
   const shot = p.link
-    ? `<a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}: open the live project in a new tab">${pic}<span class="visit mono">Visit live site ↗</span></a>`
+    ? `<a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}: ${esc(p.linkLabel || "visit the live site")} (opens in a new tab)">${pic}<span class="visit mono">${esc(p.linkLabel || "Visit live site")} ↗</span></a>`
     : `<div class="shot">${pic}</div>`;
   return `<article class="card" data-id="${p.id}">
   <div class="top mono"><span>${esc(p.category)}</span><span>${p.status ? esc(p.status) : p.placeholder ? "placeholder" : ""}</span></div>
@@ -84,7 +85,7 @@ document.addEventListener("click", e => {
       <h2 id="dt" style="font-size:2rem">${esc(p.title)}</h2><p class="mute" style="margin-top:1rem">${esc(p.description)}</p>
       <div class="steps">${rows.map(([a,b],i) => `<div><i>0${i+1}</i><b style="font-weight:500">${esc(a)}</b><p>${esc(b)}</p></div>`).join("")}</div>
       ${p.gallery ? `<div class="gallery${p.galleryLayout ? " " + p.galleryLayout : ""}">${figs(p.gallery, !!p.galleryLayout, p.gallery.length === 1 ? p.link : "")}</div>` : ""}
-      <div class="ctas">${link(p.link, "View project", "btn solid")}${link(p.github, "GitHub")}</div>`;
+      <div class="ctas">${link(p.link, esc(p.linkLabel || "View project") + " ↗", "btn solid")}${link(p.github, "GitHub")}</div>`;
     dlg.showModal();
   }
   if (e.target.id === "x" || e.target === dlg) dlg.close();
