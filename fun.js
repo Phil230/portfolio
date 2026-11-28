@@ -11,6 +11,7 @@ const I = {
   mobile: S('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/>'),
   web: S('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'),
   game: S('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15 11h.01M18 13.5h.01"/>'),
+  award: S('<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>'),
   mail: S('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
   file: S('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'),
   github: F("M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.500 11.500 0 0 1 6 0C17.300 4.700 18.300 5 18.300 5c.7 1.700.2 2.900.1 3.200.8.8 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0 0 12 .3"),
@@ -56,8 +57,9 @@ try {
   const row = uniq.map(([x, c]) => `<span class="${c}"><i></i>${x === "Figma" ? I.figma : ""}${x}</span>`).join("");
   $(".hero").insertAdjacentHTML("afterend", `<div class="ticker" aria-hidden="true"><div class="tick-track">${row}${row}</div></div>`);
 } catch (e) {}
+$$(".cert h3").forEach(h => h.insertAdjacentHTML("afterbegin", ico("award", "c-t")));
 // reveal targets
-$$(".boxes > div,.steps > div,.kit > div,.band .wrap > *,main section h2,#aboutText p,.photo,form").forEach(reveal);
+$$(".boxes > div,.steps > div,.kit > div,.band .wrap > *,main section h2,#aboutText p,.cert,.photo,form").forEach(reveal);
 // button ripple
 if (!reduce) document.addEventListener("pointerdown", e => {
   const b = e.target.closest(".btn,.tabs button,.intent button,button.go"); if (!b) return;

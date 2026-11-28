@@ -133,3 +133,10 @@ if (P.resume) {
   $("#aboutText").insertAdjacentHTML("beforeend", `<div class="ctas">${r}</div>`);
   $("#clinks").insertAdjacentHTML("afterbegin", `<div>${r}</div>`);
 }
+
+/* certificates (shown under the About text) */
+if (P.certificates && P.certificates.length) {
+  $("#aboutText").insertAdjacentHTML("beforeend", `<div class="eyebrow" style="margin-top:2rem">Training &amp; certificates</div>` + P.certificates.map(c => `<article class="cert">
+    <a class="cert-img" href="${esc(c.file || c.image)}" target="_blank" rel="noopener" aria-label="Open the certificate: ${esc(c.title)}"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}, ${esc(c.issuer)}" loading="lazy"></a>
+    <div class="cert-text"><h3>${esc(c.title)}</h3><p class="mute">${esc(c.issuer)} · ${esc(c.date)}</p>${c.detail ? `<p class="mute">${esc(c.detail)}</p>` : ""}<p class="mono mute">Certificate ID: ${esc(c.id)}</p>${c.verify ? link(c.verify, "Verify certificate ↗") : ""}</div></article>`).join(""));
+}

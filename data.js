@@ -3,6 +3,15 @@
    Replace placeholder items with your real projects.
    ===================================================== */
 const PROFILE = {
+  certificates: [
+    { title: "Applied Enhanced Human-Centered UX/UI Product Design",
+      issuer: "NVIT (IT Solutions, Consulting & Training)", date: "11 October 2024",
+      detail: "9-month live, instructor-led, hands-on training",
+      id: "AUIUX-01-00081",
+      image: "images/certificates/nvit-uiux.webp",
+      file: "certificates/NVIT-Applied-UIUX-Certificate.pdf",
+      verify: "" },   // add the verification link here once you have confirmed it opens
+  ],
   availability: "Open to UI/UX and product design roles, and to product management, frontend, mobile or backend development roles.",
   resume: "resume/Philip-Edward-Resume.pdf",   // after you add your PDF: "resume/Philip-Edward-Resume.pdf"
   stats: [["Design","UI/UX & product"],["Build","Python & web"],["AI","APIs & automation"]],
