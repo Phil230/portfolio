@@ -1,0 +1,21 @@
+/* magic layer: magnetic buttons, cursor spotlight, tilt cards, scroll reveal variants, sticky nav upgrades */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:50;background:radial-gradient(420px circle at var(--x,50%) var(--y,30%),rgba(63,193,232,.09),transparent 65%)}
+.btn{will-change:transform}
+/* tilt cards */
+.card[data-id]{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card[data-id]:hover,.card[data-id]:nth-child(even):hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.js .card[data-id].rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .card[data-id].rv.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.card.tilting{transition:transform .08s linear,border-color .25s!important;transition-delay:0s!important}
+.card[data-id]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--cx,50%) var(--cy,50%),rgba(255,181,71,.12),transparent 65%)}
+.card[data-id]:hover::before{opacity:1}
+/* reveal variants */
+.js .rv.rv-l:not(.in){transform:translateX(-28px)}
+.js .rv.rv-r:not(.in){transform:translateX(28px)}
+.js .rv.rv-z:not(.in){transform:scale(.94)}
+/* sticky nav */
+.nav{transition:box-shadow .3s}.nav .wrap{transition:height .25s}
+.nav.scrolled .wrap{height:52px}.nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.nav .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),var(--think),var(--build));transform:scaleX(0);transform-origin:left}
+.nav ul a.active{color:var(--ink)}.nav ul a.active::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.spot{display:none}.nav .progress{transition:none}}
