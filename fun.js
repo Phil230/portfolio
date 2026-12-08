@@ -49,7 +49,7 @@ const brand = t => /linkedin/i.test(t) ? "linkedin" : /github/i.test(t) ? "githu
 $$("#clinks a,#foot a,#aboutText a").forEach(a => { const k = brand(a.textContent.trim()); if (k) a.insertAdjacentHTML("afterbegin", I[k]); });
 const em = $$("#clinks > div").find(d => /@/.test(d.textContent) && !d.querySelector("a")); if (em) em.insertAdjacentHTML("afterbegin", I.mail);
 // narrative band
-const nh = $(".band h2"); if (nh && /think|design/i.test(nh.textContent)) { nh.classList.add("nar"); nh.innerHTML = '<span class="t">Think</span> <i>→</i> <span class="a">Design</span> <i>→</i> <span class="b">Build</span>.'; }
+const nh = $(".band h2"); if (nh && /think|design/i.test(nh.textContent)) { nh.classList.add("nar"); nh.innerHTML = '<span class="t">Think</span> <i>→</i> <span class="a">Design</span> <i>→</i> <span class="b">Build.</span>'; }
 // tool ticker
 try {
   const T = PROFILE.toolkit, items = [...(T.Design || []).map(x => [x, "c-d"]), ["Figma", "c-d"], ...(T.Development || []).map(x => [x, "c-b"]), ...(T.AI || []).map(x => [x, "c-t"])];

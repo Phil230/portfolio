@@ -15,7 +15,7 @@ const PROFILE = {
   availability: "Open to UI/UX and product design roles, and to product management, frontend, mobile or backend development roles.",
   resume: "resume/Philip-Edward-Resume.pdf",   // after you add your PDF: "resume/Philip-Edward-Resume.pdf"
   stats: [["Design","UI/UX & product"],["Build","Python & web"],["AI","APIs & automation"]],
-  narrative: "I understand how products should work and look, and I'm learning to build those products myself using modern software and AI.",
+  narrative: "I design how products should work and look, and I am building them myself with modern software and AI.",
   bridge: [
     ["Faster iteration","Designing and building in one loop means ideas get tested as working software sooner."],
     ["Fewer gaps","When one person holds the design and the code, less gets lost between mockup and product."],
